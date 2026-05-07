@@ -1,890 +1,533 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Srinivas Yabacula | Video Content Strategist</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #0a0a0a;
-            --bg-secondary: #0f0f0f;
-            --text-main: #f5f5f5;
-            --text-dim: #a0a0a0;
-            --accent: #d4af37;
-            --accent-light: #e8c547;
-            --card-bg: #161616;
-            --card-hover: #1f1f1f;
-            --border-color: #222;
-            --success: #4ade80;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* --- Navigation --- */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(34, 34, 34, 0.5);
-            padding: 1rem 2rem;
-            animation: slideDown 0.6s ease-out;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .nav-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s ease;
-        }
-
-        .nav-logo:hover {
-            color: var(--accent-light);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-dim);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--accent);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* --- Header & Hero --- */
-        header {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-            padding-top: 80px;
-            border-bottom: 1px solid var(--border-color);
-            position: relative;
-            overflow: hidden;
-        }
-
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        header .container {
-            position: relative;
-            z-index: 10;
-        }
-
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3rem, 8vw, 4.5rem);
-            letter-spacing: -2px;
-            margin-bottom: 1rem;
-            animation: fadeInUp 0.8s ease-out;
-            font-weight: 700;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero-tagline {
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-            color: var(--accent);
-            font-weight: 300;
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.8s ease-out 0.2s backwards;
-            letter-spacing: 1px;
-        }
-
-        .hero-desc {
-            max-width: 600px;
-            color: var(--text-dim);
-            font-size: clamp(1rem, 2vw, 1.15rem);
-            animation: fadeInUp 0.8s ease-out 0.4s backwards;
-            line-height: 1.8;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1.5rem;
-            margin-top: 3rem;
-            animation: fadeInUp 0.8s ease-out 0.6s backwards;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.875rem 2rem;
-            border: 1px solid var(--accent);
-            background: transparent;
-            color: var(--accent);
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .btn:hover {
-            background: var(--accent);
-            color: var(--bg-color);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.2);
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: var(--bg-color);
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-light);
-            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.3);
-        }
-
-        /* --- Sections --- */
-        section {
-            padding: 6rem 0;
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        section:nth-child(even) {
-            background: rgba(212, 175, 55, 0.02);
-        }
-
-        h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 5vw, 3rem);
-            margin-bottom: 3rem;
-            border-left: 4px solid var(--accent);
-            padding-left: 1.5rem;
-            font-weight: 700;
-            position: relative;
-            animation: slideInLeft 0.6s ease-out;
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        /* --- Video Work Grid --- */
-        .work-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid rgba(212, 175, 55, 0.1);
-            animation: fadeInUp 0.6s ease-out;
-        }
-
-        .project-card:nth-child(2) {
-            animation-delay: 0.1s;
-        }
-
-        .project-card:nth-child(3) {
-            animation-delay: 0.2s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-12px);
-            border-color: var(--accent);
-            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
-            background: var(--card-hover);
-        }
-
-        .project-card:hover .video-placeholder {
-            background: linear-gradient(135deg, #d4af37, #e8c547);
-            color: var(--bg-color);
-        }
-
-        .video-placeholder {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: linear-gradient(135deg, #222, #1a1a1a);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #555;
-            font-style: italic;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .video-placeholder::before {
-            content: '▶';
-            position: absolute;
-            font-size: 3rem;
-            opacity: 0.3;
-            transition: all 0.3s ease;
-        }
-
-        .project-card:hover .video-placeholder::before {
-            opacity: 1;
-            transform: scale(1.2);
-        }
-
-        .project-info {
-            padding: 2rem;
-        }
-
-        .project-info h3 {
-            margin-bottom: 0.75rem;
-            font-size: clamp(1.2rem, 3vw, 1.5rem);
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .project-info p {
-            color: var(--text-dim);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .project-tags {
-            display: flex;
-            gap: 0.75rem;
-            margin-top: 1.25rem;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            display: inline-block;
-            padding: 0.4rem 0.75rem;
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--accent);
-            border-radius: 3px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-        }
-
-        /* --- Skills Section --- */
-        .skills-section {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 3rem;
-        }
-
-        .skill-group {
-            padding: 2rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: rgba(212, 175, 55, 0.02);
-            transition: all 0.3s ease;
-            animation: fadeInUp 0.6s ease-out;
-        }
-
-        .skill-group:nth-child(2) {
-            animation-delay: 0.1s;
-        }
-
-        .skill-group:nth-child(3) {
-            animation-delay: 0.2s;
-        }
-
-        .skill-group:hover {
-            border-color: var(--accent);
-            background: rgba(212, 175, 55, 0.05);
-            transform: translateY(-6px);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
-        }
-
-        .skill-group h4 {
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.75rem;
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-        }
-
-        .skill-list {
-            list-style: none;
-        }
-
-        .skill-list li {
-            margin-bottom: 1rem;
-            font-size: 1rem;
-            color: var(--text-main);
-            padding-left: 1.5rem;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .skill-list li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .skill-list li:hover {
-            padding-left: 2rem;
-            color: var(--accent);
-        }
-
-        /* --- Supporting Expertise --- */
-        .supporting-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .mini-card {
-            padding: 2rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: rgba(212, 175, 55, 0.02);
-            transition: all 0.3s ease;
-            animation: fadeInUp 0.6s ease-out;
-        }
-
-        .mini-card:nth-child(2) {
-            animation-delay: 0.1s;
-        }
-
-        .mini-card:nth-child(3) {
-            animation-delay: 0.2s;
-        }
-
-        .mini-card:hover {
-            border-color: var(--accent);
-            background: rgba(212, 175, 55, 0.08);
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.1);
-        }
-
-        .mini-card h4 {
-            color: var(--accent);
-            margin-bottom: 0.75rem;
-            font-size: 1.15rem;
-            font-weight: 600;
-        }
-
-        .mini-card p {
-            color: var(--text-dim);
-            line-height: 1.7;
-            font-size: 0.95rem;
-        }
-
-        /* --- Footer --- */
-        footer {
-            padding: 4rem 0;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            color: var(--text-dim);
-            background: rgba(0, 0, 0, 0.3);
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-        }
-
-        .contact-link {
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 1rem;
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 0.25rem;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .contact-link:hover {
-            color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        .footer-text {
-            margin-top: 2rem;
-            font-size: 0.9rem;
-        }
-
-        /* --- Scroll to Top Button --- */
-        .scroll-to-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 50px;
-            height: 50px;
-            background: var(--accent);
-            color: var(--bg-color);
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            z-index: 999;
-            transition: all 0.3s ease;
-            animation: slideUp 0.3s ease-out;
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .scroll-to-top:hover {
-            background: var(--accent-light);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
-        }
-
-        /* --- Responsive Design --- */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                gap: 0;
-                background: rgba(10, 10, 10, 0.98);
-                padding: 2rem;
-                border-bottom: 1px solid var(--border-color);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            h2 {
-                font-size: 1.8rem;
-            }
-
-            .work-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-section {
-                grid-template-columns: 1fr;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-                text-align: center;
-            }
-
-            .project-card {
-                animation: none;
-            }
-
-            .skill-group {
-                animation: none;
-            }
-
-            .mini-card {
-                animation: none;
-            }
-
-            .scroll-to-top {
-                width: 45px;
-                height: 45px;
-                bottom: 1.5rem;
-                right: 1.5rem;
-                font-size: 1.2rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 1rem;
-            }
-
-            nav {
-                padding: 0.75rem 1rem;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 1.5rem;
-            }
-
-            section {
-                padding: 3rem 0;
-            }
-
-            .hero-desc {
-                font-size: 0.95rem;
-            }
-
-            .work-grid {
-                gap: 1.5rem;
-            }
-
-            .project-info {
-                padding: 1.5rem;
-            }
-
-            .contact-links {
-                gap: 1rem;
-                flex-direction: column;
-            }
-
-            .contact-link {
-                display: block;
-            }
-        }
-
-        /* --- Loading Animation for Images --- */
-        @keyframes shimmer {
-            0% {
-                background-position: -1000px 0;
-            }
-            100% {
-                background-position: 1000px 0;
-            }
-        }
-
-        .loading {
-            animation: shimmer 2s infinite;
-            background: linear-gradient(to right, #222 0%, #333 50%, #222 100%);
-            background-size: 1000px 100%;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Srinivas Yabacula | Cinematic Video Editor</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#0b0b0b;
+  --card:#141414;
+  --text:#f5f5f5;
+  --muted:#b8b8b8;
+  --accent:#f4c95d;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--accent);
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  padding:25px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:999;
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(12px);
+}
+
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;
+  letter-spacing:2px;
+}
+
+nav ul{
+  display:flex;
+  gap:35px;
+  list-style:none;
+}
+
+nav a{
+  text-decoration:none;
+  color:white;
+  font-size:0.9rem;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:var(--accent);
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  padding:0 8%;
+}
+
+.hero video{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right,
+  rgba(0,0,0,0.8),
+  rgba(0,0,0,0.3));
+  z-index:-1;
+}
+
+.hero-content{
+  max-width:700px;
+}
+
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:8rem;
+  line-height:0.9;
+  letter-spacing:5px;
+  margin-bottom:20px;
+}
+
+.hero h2{
+  font-size:1.6rem;
+  font-weight:500;
+  color:var(--accent);
+  margin-bottom:20px;
+}
+
+.hero p{
+  color:var(--muted);
+  line-height:1.9;
+  max-width:550px;
+  margin-bottom:35px;
+  font-size:1rem;
+}
+
+.btn{
+  display:inline-block;
+  padding:15px 34px;
+  background:var(--accent);
+  color:black;
+  border-radius:50px;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  background:white;
+}
+
+/* GENERAL */
+
+section{
+  padding:120px 8%;
+}
+
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:4rem;
+  margin-bottom:60px;
+  letter-spacing:4px;
+}
+
+/* PROJECTS */
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:30px;
+}
+
+.project-card{
+  background:var(--card);
+  border-radius:28px;
+  overflow:hidden;
+  transition:0.4s;
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+.project-card:hover{
+  transform:translateY(-10px);
+}
+
+.project-card video,
+.project-card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.project-info{
+  padding:30px;
+}
+
+.project-info h3{
+  font-size:1.4rem;
+  margin-bottom:15px;
+}
+
+.project-info p{
+  color:var(--muted);
+  line-height:1.8;
+  font-size:0.95rem;
+}
+
+/* ABOUT */
+
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+
+.about img{
+  width:100%;
+  border-radius:30px;
+  height:650px;
+  object-fit:cover;
+}
+
+.about-text p{
+  color:var(--muted);
+  line-height:2;
+  margin-bottom:25px;
+}
+
+/* SERVICES */
+
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.service-card{
+  background:var(--card);
+  padding:40px;
+  border-radius:25px;
+  transition:0.3s;
+}
+
+.service-card:hover{
+  transform:translateY(-8px);
+}
+
+.service-card h3{
+  margin-bottom:15px;
+  color:var(--accent);
+}
+
+.service-card p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* CONTACT */
+
+.contact{
+  text-align:center;
+}
+
+.contact p{
+  color:var(--muted);
+  margin-bottom:35px;
+  line-height:1.8;
+}
+
+footer{
+  padding:30px;
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,0.08);
+  color:#8a8a8a;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  .hero h1{
+    font-size:4.5rem;
+  }
+
+  .hero h2{
+    font-size:1.2rem;
+  }
+
+  .about{
+    grid-template-columns:1fr;
+  }
+
+  nav ul{
+    display:none;
+  }
+
+}
+
+</style>
 </head>
+
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">SY</a>
-            <ul class="nav-links">
-                <li><a href="#work">Work</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="mobile-menu-btn">☰</button>
-        </div>
-    </nav>
+<!-- NAVBAR -->
 
-    <div class="container">
-        <!-- HERO -->
-        <header id="home">
-            <h1>Srinivas Yabacula</h1>
-            <p class="hero-tagline">Video Content Strategist & Lead Editor</p>
-            <p class="hero-desc">
-                Merging technical precision with digital strategy. I lead end-to-end post-production workflows for high-growth media channels, specializing in 4K storytelling and viewer retention.
-            </p>
-            <div class="cta-buttons">
-                <a href="#work" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn">Get In Touch</a>
-            </div>
-        </header>
+<nav>
 
-        <!-- PRIMARY WORK -->
-        <section id="work">
-            <h2>Featured Editorial & Strategy</h2>
-            <div class="work-grid">
-                <div class="project-card">
-                    <div class="video-placeholder">Insert Abhinav Bharath Reel</div>
-                    <div class="project-info">
-                        <h3>The Abhinav Bharath Network</h3>
-                        <p>Leading post-production for 4 YouTube channels. Managed a high-volume pipeline of 20+ videos weekly with a focus on geopolitical and current affairs narratives.</p>
-                        <div class="project-tags">
-                            <span class="tag">Post-Production</span>
-                            <span class="tag">4K Video</span>
-                            <span class="tag">YouTube</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="video-placeholder">Insert Social Sage Reel</div>
-                    <div class="project-info">
-                        <h3>International Social Strategy</h3>
-                        <p>Short-form vertical content for Australian digital marketing. Engineered for high-retention and multi-platform performance.</p>
-                        <div class="project-tags">
-                            <span class="tag">Social Media</span>
-                            <span class="tag">Strategy</span>
-                            <span class="tag">Vertical Video</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="logo">SRINIVAS</div>
 
-        <!-- SKILLS -->
-        <section id="skills">
-            <h2>Technical Toolkit</h2>
-            <div class="skills-section">
-                <div class="skill-group">
-                    <h4>Primary Engines</h4>
-                    <ul class="skill-list">
-                        <li>DaVinci Resolve</li>
-                        <li>Adobe Premiere Pro</li>
-                        <li>Final Cut Pro</li>
-                    </ul>
-                </div>
-                <div class="skill-group">
-                    <h4>Core Competencies</h4>
-                    <ul class="skill-list">
-                        <li>Cinematic Color Grading</li>
-                        <li>Content Ecosystem Management</li>
-                        <li>Narrative Pacing & Structure</li>
-                    </ul>
-                </div>
-                <div class="skill-group">
-                    <h4>Design & Motion</h4>
-                    <ul class="skill-list">
-                        <li>Adobe After Effects</li>
-                        <li>Adobe Photoshop</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+<ul>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
 
-        <!-- SUPPORTING WORK -->
-        <section id="about">
-            <h2>Specialized Foundations</h2>
-            <div class="supporting-grid">
-                <div class="mini-card">
-                    <h4>🎬 Film Production</h4>
-                    <p>Assistant Director & Script Consultant for <em>Bhavani Ward</em>. Experienced in production workflows and narrative development.</p>
-                </div>
-                <div class="mini-card">
-                    <h4>✨ VFX Background</h4>
-                    <p>Foundational expertise in Paint & Roto art for pixel-perfect accuracy and visual refinement.</p>
-                </div>
-                <div class="mini-card">
-                    <h4>👥 Leadership</h4>
-                    <p>Operational management and team leadership in high-traffic environments with focus on workflow optimization.</p>
-                </div>
-            </div>
-        </section>
+</nav>
 
-        <!-- FOOTER -->
-        <footer id="contact">
-            <p>Based in Hyderabad, India</p>
-            <div class="contact-links">
-                <a href="mailto:ysrinivas730@gmail.com" class="contact-link">ysrinivas730@gmail.com</a>
-                <a href="tel:+918008159249" class="contact-link">+91 8008159249</a>
-            </div>
-            <p class="footer-text">&copy; 2026 Srinivas Yabacula. All rights reserved.</p>
-        </footer>
-    </div>
+<!-- HERO -->
 
-    <!-- Scroll to Top Button -->
-    <button class="scroll-to-top">↑</button>
+<section class="hero">
 
-    <script>
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-        const navLinks = document.querySelector('.nav-links');
+<video autoplay muted loop playsinline>
+<source src="your-hero-video.mp4" type="video/mp4">
+</video>
 
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
+<div class="hero-content">
 
-        // Close menu when link is clicked
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
+<h1>SRINIVAS YABACULA</h1>
 
-        // Scroll to Top Button
-        const scrollToTopBtn = document.querySelector('.scroll-to-top');
+<h2>
+Cinematic Video Editor & Content Strategist
+</h2>
 
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollToTopBtn.style.display = 'flex';
-            } else {
-                scrollToTopBtn.style.display = 'none';
-            }
-        });
+<p>
+Creating high-retention content for brands,
+restaurants, lifestyle campaigns, and digital media
+through cinematic storytelling and platform-focused editing.
+</p>
 
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
+<a href="#projects" class="btn">
+View Projects
+</a>
 
-        // Intersection Observer for Scroll Animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
+</div>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+</section>
 
-        document.querySelectorAll('section, .project-card, .skill-group').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-            observer.observe(el);
-        });
+<!-- PROJECTS -->
 
-        // Smooth scroll offset for fixed nav
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const offsetTop = target.offsetTop - 80;
-                    window.scrollTo({
-                        top: offsetTop,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+<section id="projects">
+
+<h2 class="section-title">SELECTED WORK</h2>
+
+<div class="projects-grid">
+
+<div class="project-card">
+
+<video autoplay muted loop playsinline>
+<source src="moksha.mp4" type="video/mp4">
+</video>
+
+<div class="project-info">
+
+<h3>Moksha</h3>
+
+<p>
+A hospitality and experience-focused brand centered around peace,
+comfort, and meaningful moments — crafted with cinematic visuals
+and emotional storytelling.
+</p>
+
+</div>
+
+</div>
+
+<div class="project-card">
+
+<video autoplay muted loop playsinline>
+<source src="news.mp4" type="video/mp4">
+</video>
+
+<div class="project-info">
+
+<h3>Abhinav Bharath</h3>
+
+<p>
+High-retention news and current affairs content edited for digital audiences
+with focus on pacing, clarity, engagement, and storytelling.
+</p>
+
+</div>
+
+</div>
+
+<div class="project-card">
+
+<video autoplay muted loop playsinline>
+<source src="restaurant.mp4" type="video/mp4">
+</video>
+
+<div class="project-info">
+
+<h3>Restaurant Campaigns</h3>
+
+<p>
+Social-first cinematic edits created for food and hospitality brands
+with modern visual direction and engaging reel structures.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="about">
+
+<img src="your-image.jpg">
+
+<div class="about-text">
+
+<h2 class="section-title">ABOUT</h2>
+
+<p>
+I create cinematic, high-retention edits for modern digital platforms —
+blending storytelling, pacing, smooth transitions, and aesthetic visuals
+to craft engaging content that connects with audiences.
+</p>
+
+<p>
+My work spans brand campaigns, restaurant content, lifestyle reels,
+and news-style digital media with experience managing end-to-end
+post-production workflows for regional media channels including
+Abhinav Bharath and AGMARKS.
+</p>
+
+<p>
+I focus on creating visually impactful content optimized for YouTube,
+Reels, and social-first storytelling.
+</p>
+
+<a href="#contact" class="btn">
+Let's Work
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<h2 class="section-title">SERVICES</h2>
+
+<div class="services">
+
+<div class="service-card">
+
+<h3>Short-form Editing</h3>
+
+<p>
+Reels, TikTok videos, YouTube Shorts,
+cinematic transitions, pacing, and retention-focused storytelling.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<h3>Content Strategy</h3>
+
+<p>
+Hooks, audience retention, platform optimisation,
+storytelling structure, and trend-focused editing.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<h3>Brand Storytelling</h3>
+
+<p>
+Creative visuals for restaurants,
+hospitality brands, lifestyle campaigns, and digital media.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+<h2 class="section-title">LET'S CREATE</h2>
+
+<p>
+Available for freelance projects,
+creative collaborations, and social-first brand campaigns.
+</p>
+
+<a href="mailto:ysrinivas730@gmail.com" class="btn">
+Contact Me
+</a>
+
+</section>
+
+<footer>
+© 2026 Srinivas Yabacula — All Rights Reserved
+</footer>
 
 </body>
 </html>
